@@ -1,0 +1,121 @@
+@use "tokens" as *;
+
+// The opening: the closed cover, the monogram drawing itself, the lockup
+// tracking in, the rule, the headline, then the light sheet lifting into
+// place. It only runs while <html> carries .intro (set before first paint
+// by the inline script in layout.tsx: first load of a session, and never
+// under reduced motion). .intro-done ends it early (scroll, tap, key) and
+// is also the safety net at 3.8 s. Without JS neither class exists, so the
+// finished page simply shows.
+//
+// The cover photo is never hidden, so the largest element on screen paints
+// on the first frame and LCP does not wait for the sequence.
+
+html.intro:not(.intro-done) {
+  .cover__mark svg {
+    .reveal-strokes path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: ai-draw calc(var(--pt) / 2) linear calc(var(--pd) / 2 + 0.25s) forwards;
+    }
+
+    // The fill takes like ink rising through the strokes.
+    .reveal-rest {
+      transform: scaleY(0);
+      transform-origin: 50% 100%;
+      animation: ai-ink 0.7s $ease-out 1.35s forwards;
+    }
+  }
+
+  .cover__letter {
+    opacity: 0;
+    transform: translateX(var(--dx, 0));
+    animation: ai-track 0.7s $ease-out calc(1.15s + var(--n, 0) * 45ms) forwards;
+  }
+
+  .cover__rule {
+    transform: scaleX(0);
+    animation: ai-rule 0.6s $ease-out 1.7s forwards;
+  }
+
+  .cover__title,
+  .cover__sub,
+  .cover__cta,
+  .cover__trust {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: ai-rise 0.6s $ease-out forwards;
+  }
+
+  .cover__title {
+    animation-delay: 1.85s;
+  }
+
+  .cover__sub {
+    animation-delay: 2s;
+  }
+
+  .cover__cta {
+    animation-delay: 2.12s;
+  }
+
+  .cover__trust {
+    animation-delay: 2.22s;
+  }
+
+  // The lift: the light inside slides up over the cover's lower part.
+  .sheet {
+    transform: translateY(var(--lift));
+    animation: ai-lift 0.95s $ease-lift 2.5s forwards;
+  }
+}
+
+@keyframes ai-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ai-ink {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ai-track {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ai-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ai-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ai-lift {
+  to {
+    transform: none;
+  }
+}
+
+// Counters tick in a client component; nothing to style. The scroll reveals
+// come from globals.css (.anim [data-reveal]).
+
+@include reduced {
+  html.intro .cover *,
+  html.intro .sheet {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

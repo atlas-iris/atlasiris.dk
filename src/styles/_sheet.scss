@@ -1,0 +1,276 @@
+@use "tokens" as *;
+
+// The light "inside" of the brochure. Sits over the cover's lower part with
+// the brochure's curved photo edge as its top.
+.sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--lift));
+  background: $white;
+  border-radius: 50% 50% 0 0 / 56px 56px 0 0;
+  box-shadow: 0 -30px 60px -40px rgba($navy-deep, 0.55);
+  padding-top: 24px;
+}
+
+// --------------------------------------------------------------- generics
+
+.section {
+  padding-block: clamp(64px, 9vw, 96px);
+
+  &--mist {
+    background: $mist;
+    border-block: 1px solid $line;
+  }
+
+  &__inner {
+    @include container;
+  }
+
+  &__head {
+    max-width: 620px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__title {
+    @include display(clamp(30px, 4.6vw, 44px));
+    margin-top: 22px;
+  }
+
+  &__lede {
+    @include body;
+    margin-top: 18px;
+  }
+}
+
+.pill {
+  @include eyebrow;
+  display: inline-block;
+  padding: 7px 16px;
+  font-size: 10px;
+  color: $navy;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 999px;
+
+  &--navy {
+    color: $white;
+    background: $navy;
+    border-color: $navy;
+  }
+
+  &--blue {
+    color: $white;
+    background: $blue;
+    border-color: $blue;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  &--navy {
+    color: $white;
+    background: $navy;
+
+    &:hover {
+      background: $navy-2;
+    }
+  }
+
+  &--blue {
+    color: $white;
+    background: $blue;
+
+    &:hover {
+      background: #1a52bd;
+    }
+  }
+
+  &--small {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+
+  .arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+// ------------------------------------------------ "Din side. Dit navn."
+
+.intro-panel {
+  @include container;
+  display: grid;
+  gap: 40px;
+  align-items: center;
+
+  &__title {
+    @include display(clamp(38px, 6vw, 58px));
+    line-height: 1.04;
+  }
+
+  &__body {
+    @include body(16px);
+    margin-top: 22px;
+    max-width: 44ch;
+  }
+
+  &__photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px 24px 24px 96px;
+    aspect-ratio: 4 / 3;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  @include lg {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 56px;
+  }
+}
+
+// The dark stat card: "+1 MÅNED", "10 DAGE".
+.stat-card {
+  @include navy-card;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 26px 28px;
+  box-shadow: 0 30px 50px -36px rgba($navy-deep, 0.8);
+
+  &__num {
+    font-family: $font-display;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 54px;
+    line-height: 1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__unit {
+    @include eyebrow;
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    text-align: center;
+    color: $blue-soft;
+  }
+
+  &__title {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  &__body {
+    margin-top: 6px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: $on-navy-body;
+  }
+
+  @media (max-width: 420px) {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+// ------------------------------------------------------- Bag scenen
+
+.scene {
+  display: grid;
+  gap: 24px;
+  margin-top: 48px;
+
+  &__window {
+    overflow: hidden;
+    background: $white;
+    border: 1px solid $line;
+    border-radius: 18px;
+  }
+
+  &__caption {
+    padding: 16px 20px;
+    border-top: 1px solid $line;
+    font-size: 13.5px;
+    color: $muted;
+
+    strong {
+      font-weight: 600;
+      color: $navy;
+    }
+  }
+
+  &__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__quote {
+    @include navy-card;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+
+    p:first-child {
+      font-family: $font-display;
+      font-optical-sizing: auto;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(22px, 2.6vw, 27px);
+      line-height: 1.25;
+    }
+
+    p:last-child {
+      @include eyebrow;
+      margin-top: 28px;
+      font-size: 10px;
+      color: $on-navy-faint;
+    }
+  }
+
+  &__next {
+    padding: 22px 24px;
+    background: $white;
+    border: 1px solid $line;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: $muted;
+
+    strong {
+      font-weight: 600;
+      color: $navy;
+    }
+  }
+
+  @include md {
+    grid-template-columns: 3fr 2fr;
+  }
+}

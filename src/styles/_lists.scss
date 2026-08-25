@@ -1,0 +1,440 @@
+@use "tokens" as *;
+
+// ------------------------------------------- "Fem løfter, sort på hvidt."
+
+.promises {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @include lg {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+  }
+}
+
+.promise {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 18px;
+  padding-bottom: 34px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 54px;
+    bottom: 2px;
+    border-left: 2px dashed rgba($blue-soft, 0.5);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: $mist;
+    color: $blue;
+    box-shadow: inset 0 0 0 1px $line;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__title {
+    padding-top: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $navy;
+  }
+
+  &__body {
+    @include body(14.5px);
+    margin-top: 6px;
+  }
+}
+
+// ---------------------------------------------- "Uden at koste ekstra."
+
+.bonuses {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @include lg {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+  }
+}
+
+.bonus {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  padding: 22px 0;
+  border-bottom: 1px dashed rgba($blue-soft, 0.45);
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &__num {
+    font-family: $font-display;
+    font-optical-sizing: auto;
+    font-style: italic;
+    font-weight: 340;
+    font-size: 32px;
+    line-height: 1;
+    color: $blue-soft;
+  }
+
+  &__title {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $navy;
+  }
+
+  &__body {
+    @include body(14.5px);
+    margin-top: 5px;
+  }
+}
+
+.campaign {
+  @include navy-card;
+  padding: 28px 30px 30px;
+  box-shadow: 0 30px 50px -36px rgba($navy-deep, 0.8);
+
+  &__title {
+    @include display(clamp(22px, 2.6vw, 27px));
+    margin-top: 18px;
+    color: $white;
+
+    em {
+      color: $blue-soft;
+    }
+  }
+
+  &__body {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: $on-navy-body;
+  }
+}
+
+// ----------------------------------------- "Én fast pris. Ingen binding."
+
+.pack {
+  position: relative;
+  max-width: 640px;
+  margin: 56px auto 0;
+  padding: 52px 26px 10px;
+  background: $white;
+  border: 2px solid rgba($blue-soft, 0.4);
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -44px rgba($navy-deep, 0.55);
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px dashed rgba($blue-soft, 0.45);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @include md {
+    padding: 56px 40px 14px;
+  }
+}
+
+// The "HELE PAKKEN" ribbon with folded ends. Unrolls when its card reveals.
+.ribbon {
+  @include eyebrow;
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  z-index: 1;
+  padding: 12px 30px;
+  font-size: 11px;
+  color: $white;
+  background: linear-gradient(180deg, $blue-soft, $blue);
+  transform: translateX(-50%);
+  transform-origin: 50% 50%;
+  white-space: nowrap;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    z-index: -1;
+    width: 30px;
+    height: 100%;
+    background: $navy;
+  }
+
+  &::before {
+    left: -18px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%);
+  }
+
+  &::after {
+    right: -18px;
+    clip-path: polygon(0 0, 100% 0, 62% 50%, 100% 100%, 0 100%);
+  }
+}
+
+.anim [data-reveal] .ribbon {
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 0.65s $ease-out 0.25s;
+}
+
+.anim [data-reveal].revealed .ribbon {
+  transform: translateX(-50%) scaleX(1);
+}
+
+// ---------------------------------------------------- Jonas & Fran
+
+.people {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+
+  &__title {
+    @include display(clamp(30px, 4.6vw, 44px));
+    margin-top: 22px;
+    max-width: 11em;
+  }
+
+  &__body {
+    @include body;
+    margin-top: 22px;
+
+    strong {
+      font-weight: 600;
+      color: $ink;
+    }
+
+    & + & {
+      margin-top: 14px;
+    }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  &__chip {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: $navy;
+    background: $white;
+    border: 1px solid $line;
+    border-radius: 999px;
+  }
+
+  &__quote {
+    @include navy-card;
+    padding: 36px;
+
+    .eyebrow {
+      @include eyebrow;
+      font-size: 10px;
+      color: $on-navy-faint;
+    }
+
+    p:nth-child(2) {
+      @include display(clamp(26px, 3.4vw, 34px));
+      margin-top: 22px;
+      font-style: italic;
+      font-weight: 300;
+      color: $white;
+
+      em {
+        color: $blue-soft;
+      }
+    }
+
+    p:last-child {
+      margin-top: 30px;
+      font-size: 14px;
+      color: $on-navy-body;
+    }
+  }
+
+  @include lg {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+}
+
+// ------------------------------------------------------------ FAQ
+
+.faq {
+  max-width: 760px;
+  margin-inline: auto;
+
+  &__list {
+    display: grid;
+    gap: 14px;
+    margin-top: 44px;
+  }
+
+  details {
+    padding: 4px 24px;
+    background: $white;
+    border: 1px solid $line;
+    border-radius: 14px;
+
+    summary {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: $navy;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      svg {
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: $navy;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.2s ease;
+      }
+    }
+
+    &[open] summary svg {
+      transform: rotate(180deg);
+    }
+
+    p {
+      padding: 0 32px 20px 0;
+      @include body(14.5px);
+    }
+  }
+}
+
+// ------------------------------------------------------------ back cover
+
+.back {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(96px, 14vw, 150px) 24px 72px;
+  text-align: center;
+  color: $white;
+  background: linear-gradient(165deg, $navy-deep 0%, $navy 45%, #1a4a8f 100%);
+
+  &__mark {
+    width: 64px;
+    margin-inline: auto;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__title {
+    @include display(clamp(40px, 6.4vw, 66px));
+    margin: 30px auto 0;
+    max-width: 12em;
+    color: $white;
+
+    em {
+      color: $blue-soft;
+    }
+  }
+
+  &__trust {
+    @include eyebrow;
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: $on-navy-faint;
+  }
+
+  &__cta {
+    margin-top: 34px;
+  }
+
+  &__phone {
+    margin-top: 22px;
+    font-size: 13.5px;
+    color: $on-navy-body;
+
+    a {
+      font-weight: 600;
+      color: $white;
+      text-decoration: underline;
+      text-decoration-color: $blue-soft;
+      text-underline-offset: 4px;
+    }
+  }
+
+  &__domain {
+    @include eyebrow;
+    margin-top: clamp(56px, 9vw, 96px);
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: $on-navy-faint;
+  }
+}

@@ -1,0 +1,284 @@
+@use "tokens" as *;
+
+// "Sådan foregår det": the brochure's winding dotted route with five
+// numbered stops. From $bp-lg up it is the map (stops placed by --x/--y over
+// an SVG route); below that a straight dashed list.
+.route {
+  position: relative;
+  padding: 28px 22px;
+  border: 2px dashed rgba($blue-soft, 0.55);
+  border-radius: 28px;
+  background: $white;
+
+  &__map {
+    position: relative;
+  }
+
+  &__svg {
+    display: none;
+  }
+
+  &__start {
+    display: none;
+  }
+
+  &__compass {
+    display: none;
+  }
+
+  &__items {
+    display: grid;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+
+    & + &::before {
+      content: "";
+      position: absolute;
+      left: 23px;
+      top: -26px;
+      height: 26px;
+      border-left: 2px dashed rgba($blue-soft, 0.6);
+    }
+  }
+
+  &__stop {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: $line;
+    color: $white;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 10px 20px -10px rgba($blue, 0.5);
+    transition: background-color 0.35s ease;
+  }
+
+  &__label {
+    padding-top: 12px;
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: $ink;
+    max-width: 30ch;
+  }
+
+  &__flag {
+    display: none;
+  }
+
+  // Lit stops (fallback path: the whole route reveals and stops light up in
+  // order; the scroll-driven version below overrides where supported).
+  .revealed &__stop {
+    background: $blue-soft;
+  }
+}
+
+@include lg {
+  .route {
+    padding: 30px;
+
+    &__map {
+      aspect-ratio: 520 / 560;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+
+    &__svg {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    &__guide {
+      fill: none;
+      stroke: rgba($blue-soft, 0.45);
+      stroke-width: 2.5;
+      stroke-dasharray: 8 11;
+      stroke-linecap: round;
+    }
+
+    &__pen {
+      fill: none;
+      stroke: $blue-soft;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    &__start {
+      display: block;
+      position: absolute;
+      left: 21%;
+      top: 0.5%;
+      font-family: $font-display;
+      font-style: italic;
+      font-size: 17px;
+      color: $blue;
+    }
+
+    &__compass {
+      display: block;
+      position: absolute;
+      right: 2%;
+      top: 4%;
+      width: 56px;
+      text-align: center;
+
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .needle {
+        transform-origin: 50% 50%;
+      }
+
+      span {
+        display: block;
+        margin-bottom: 2px;
+        font-family: $font-display;
+        font-size: 13px;
+        color: $faint;
+      }
+    }
+
+    &__items {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    &__item {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: max-content;
+      max-width: 300px;
+      align-items: center;
+      transform: translateY(-50%);
+
+      &::before {
+        display: none;
+      }
+
+      &--flip {
+        flex-direction: row-reverse;
+        text-align: right;
+        transform: translate(-100%, -50%);
+      }
+    }
+
+    &__label {
+      padding-top: 0;
+      max-width: 240px;
+    }
+
+    &__flag {
+      display: block;
+      position: absolute;
+      left: 3%;
+      top: 83%;
+      width: 20px;
+      color: $blue;
+    }
+
+    // Fallback (no scroll-driven animations): the pen walks the route when
+    // the section reveals and the stops light up in sequence.
+    &.revealed &__pen {
+      animation: route-draw 2s $ease-out 0.2s forwards;
+    }
+
+    &.revealed &__stop {
+      background: $line;
+      animation: route-stop 0.35s ease forwards;
+      animation-delay: calc(0.35s + var(--i) * 0.36s);
+    }
+
+    &.revealed .needle {
+      animation: route-needle 1.7s $ease-out 0.1s forwards;
+    }
+
+    // Scroll-driven: the pen and the stops follow the reader's scroll.
+    @supports (animation-timeline: view()) {
+      &__pen,
+      &.revealed &__pen {
+        animation: route-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 35% cover 73%;
+      }
+
+      &__stop,
+      &.revealed &__stop {
+        animation: route-stop linear both;
+        animation-timeline: view();
+        // Each stop lights as the pen reaches it (pen runs entry 35% to cover 73%).
+        animation-range: cover calc(22% + var(--i) * 11.5%) cover calc(27% + var(--i) * 11.5%);
+      }
+    }
+  }
+}
+
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes route-stop {
+  from {
+    background-color: $line;
+  }
+  to {
+    background-color: $blue-soft;
+  }
+}
+
+@keyframes route-needle {
+  0% {
+    transform: rotate(-540deg);
+  }
+  70% {
+    transform: rotate(22deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@include reduced {
+  .route__pen,
+  .route.revealed .route__pen {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .route__stop,
+  .route.revealed .route__stop {
+    animation: none;
+    background: $blue-soft;
+  }
+
+  .route.revealed .needle {
+    animation: none;
+  }
+}

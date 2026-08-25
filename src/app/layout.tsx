@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { IntroControl } from "@/components/intro-control";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import {
   EMAIL_DISPLAY,
@@ -15,6 +16,7 @@ import {
   SITE_URL,
 } from "@/lib/site";
 import "./globals.css";
+import "../styles/brochure.scss";
 
 const fraunces = localFont({
   src: [
@@ -76,6 +78,22 @@ const jsonLd = {
   sameAs: [INSTAGRAM_URL, FACEBOOK_URL],
 };
 
+/* Stamped before first paint:
+   - .anim: scroll-reveal may hide sections (never without JS)
+   - .intro: the cover's opening sequence, first load of a session only and
+     never under reduced motion (styles/_motion.scss) */
+const bootScript = `
+document.documentElement.classList.add('anim');
+try {
+  if (location.pathname.replace(/\\/$/, '') === '' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !sessionStorage.getItem('ai-intro')) {
+    document.documentElement.classList.add('intro');
+    sessionStorage.setItem('ai-intro', '1');
+  }
+} catch (e) {}
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -88,13 +106,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        {/* Stamped before first paint so scroll-reveal never flashes;
-            without JS the class is absent and everything stays visible. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('anim')",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -103,8 +115,9 @@ export default function RootLayout({
         {children}
         <Footer />
         <ScrollReveal />
+        <IntroControl />
         {/* Cookiefri besøgstælling. Sætter ingen cookies og gemmer ingen
-            IP-adresser, så siden er stadig uden samtykkebanner — se /privatliv. */}
+            IP-adresser, så siden er stadig uden samtykkebanner. Se /privatliv. */}
         <Analytics />
       </body>
     </html>

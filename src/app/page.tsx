@@ -1,133 +1,105 @@
 import Image from "next/image";
-import { GoogleDemo } from "@/components/google-demo";
+import { CountUp } from "@/components/count-up";
+import { Cover } from "@/components/cover";
+import {
+  CalendarIcon,
+  ChevronIcon,
+  EyeIcon,
+  KeyIcon,
+  MonitorIcon,
+  PhoneIcon,
+  RefreshIcon,
+  ShieldIcon,
+  WalletIcon,
+  WrenchIcon,
+} from "@/components/icons";
+import { Monogram } from "@/components/monogram";
 import { PbWindow } from "@/components/pb-window";
+import { Route } from "@/components/route";
 import { BOOKING_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
 
-function Pill({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="eyebrow inline-block rounded-full border border-line bg-white px-4 py-1.5 text-[10px] text-navy">
-      {children}
-    </span>
-  );
-}
+/* The page follows the printed brochure (v4, 2026-08) top to bottom. Copy is
+   the brochure's, generalised from salon to any local business and with the
+   10-day promise everywhere; no em dashes, no prices. */
 
-function CtaButton({
-  children,
-  href = BOOKING_URL,
-  className = "",
-}: {
-  children: React.ReactNode;
-  href?: string;
-  className?: string;
-}) {
-  const external = href.startsWith("http");
-  return (
-    <a
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener" : undefined}
-      className={`inline-block rounded-full bg-navy px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-navy-2 ${className}`}
-    >
-      {children}
-      {external && (
-        <span className="cta-arrow" aria-hidden="true">
-          ↗
-        </span>
-      )}
-    </a>
-  );
-}
-
-const pains = [
-  "»Jeg prøvede at bygge den selv, men gav op.«",
-  "»Bureauet ville have alt for mange penge.«",
-  "»Vi har en Facebook-side. Er det ikke nok?«",
-  "»Jeg vidste ikke, det kunne gøres hurtigt og billigt.«",
-];
-
-const bento = [
+const promises = [
   {
-    title: "Booking døgnet rundt",
-    body: "»Book tid« virker også søndag aften, når kunderne alligevel sidder med telefonen.",
-    wide: true,
-    anim: "icon-tilt",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="4.5" width="18" height="16" rx="2" />
-        <path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v4M10 15h4" />
-      </svg>
-    ),
+    icon: <EyeIcon />,
+    title: "Du ser dit udkast, før du betaler en krone",
+    body: "Vi bygger et færdigt udkast af din side, helt gratis. Overbeviser det dig ikke, giver vi hånd og skilles som venner.",
   },
   {
-    title: "Ét tryk, så ringer den",
-    body: "Ring-knappen er altid synlig på mobilen, til de kunder der hellere vil tale med dig.",
-    anim: "icon-ring",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6.5 3.5h4l1.5 4.5-2.2 1.6a13 13 0 0 0 4.6 4.6l1.6-2.2 4.5 1.5v4a1.8 1.8 0 0 1-2 1.8C10.9 18.6 5.4 13.1 4.7 5.5a1.8 1.8 0 0 1 1.8-2z" />
-      </svg>
-    ),
+    icon: <WalletIcon />,
+    title: "Halvdelen ved start, resten når du er tilfreds",
+    body: "Siger du ja til udkastet, betaler du halvdelen ved start. Resten falder først, når du har godkendt din færdige side.",
   },
   {
-    title: "Priser, man kan se",
-    body: "Synlige priser er det første, nye kunder leder efter, og det største skub til at booke.",
-    anim: "icon-write",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 5h16M4 10h16M4 15h9M4 20h6" />
-      </svg>
-    ),
+    icon: <RefreshIcon />,
+    title: "30 dages pengene tilbage",
+    body: "Fortryder du inden for 30 dage efter lancering, får du pengene tilbage.",
   },
   {
-    title: "Hurtig på mobilen",
-    body: "Siden åbner med det samme. De fleste besøg kommer fra en telefon, så dér skal den være bedst.",
-    anim: "icon-flash",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M13 2.5 5 13.5h6l-1 8 9-11.5h-6l1-7.5z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Alt det lovpligtige",
-    body: "Samtykke, privatliv og datasikkerhed er sat rigtigt op fra dag ét, så du ikke skal tænke på det.",
-    anim: "icon-check",
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3z" />
-        <path className="check" d="m9.2 11.8 2 2 3.6-4" />
-      </svg>
-    ),
+    icon: <WrenchIcon />,
+    title: "30 dages gratis service",
+    body: "Den første måned efter lancering retter vi til og hjælper, uden at det koster ekstra.",
   },
 ];
 
-const steps = [
+const bonuses = [
   {
-    title: "En kort snak",
-    body: "Du booker et opkald, og vi taler om din forretning: hvad du laver, hvem dine kunder er, og hvad siden skal kunne.",
+    title: "Billeder som fra fotografen",
+    body: "Vi tager dem selv med rigtigt kamera hos dig: dit sted, dit arbejde og dine folk. Du skal ikke andet end at passe din forretning.",
   },
   {
-    title: "Din demo, gratis",
-    body: "Få dage senere ser du en demo med dit navn, dine billeder og dine priser. Du betaler først, når du har set den.",
+    title: "Tre bud på dit look, du peger bare",
+    body: "Vi kommer med tre færdige forslag i hver sin stil. Kan du ikke lide det første, skifter vi til det næste, mens du kigger med.",
   },
   {
-    title: "Live på din adresse",
-    body: "Siger du ja, gør vi den færdig og sætter den live på din egen .dk-adresse. Vi holder den kørende bagefter.",
+    title: "Ordene skrevet for dig",
+    body: "Alle tekster skrevet for dig på dansk: forsiden, dine ydelser og ordene om dig selv. Du siger bare ja eller retter et enkelt ord.",
+  },
+  {
+    title: "Fundet på Google",
+    body: "Din Google-profil sat op med book-knap, åbningstider og billeder, og Instagram koblet på siden. Så finder de dig, når de søger.",
+  },
+  {
+    title: "Hele starten på ét besøg",
+    body: "Vi skal kun bruge fem små ting, og dem samler vi, mens vi er der. Bagefter følger du med på WhatsApp uden at løfte en finger.",
+  },
+];
+
+const pack = [
+  {
+    icon: <MonitorIcon />,
+    title: "Din side, dit navn",
+    body: "Komplet hjemmeside i din stil, bygget til mobilen: ydelser, priser og book-knap. Registreret i dit navn fra dag ét.",
+  },
+  {
+    icon: <CalendarIcon />,
+    title: "Behold det, der virker",
+    body: "Du beholder det bookingsystem, du kender, vi bygger det ind i siden. Booker du i hånden, ringer knappen bare direkte til dig.",
+  },
+  {
+    icon: <ShieldIcon />,
+    title: "Den juridiske rustning",
+    body: "GDPR, cookiebanner og handelsbetingelser sat op og holdt ved lige, så du er dækket ind uden at læse en eneste regel.",
+  },
+  {
+    icon: <KeyIcon />,
+    title: "Nøglerne i din hånd",
+    body: "Domæne, side og alle konti i dit navn. Ét ark med hvert eneste login og et lynkursus ved din egen disk.",
+  },
+  {
+    icon: <PhoneIcon />,
+    title: "En at ringe til",
+    body: "Vi er med dig efter lancering, og den første måned er gratis. Derefter kun, hvis du selv vil. Ingen binding.",
   },
 ];
 
 const faq = [
   {
     q: "Hvad koster det?",
-    a: "En fast, overskuelig pris, der passer til en lokal forretning, uden store engangsregninger. Du får den præcise pris i den første snak, og du betaler først, når du har set din demo.",
-  },
-  {
-    q: "Er der binding?",
-    a: "Nej. Du kan stoppe, når du vil. Siden skal være god nok til, at du bliver frivilligt.",
-  },
-  {
-    q: "Hvor hurtigt kan min side være klar?",
-    a: "Få dage fra første snak. Du ser en demo først, og når du siger god for den, gør vi den færdig og sætter den live på din egen .dk-adresse.",
+    a: "Én fast pris, der passer til en lokal forretning, uden store engangsregninger. Du får den præcise pris i den første snak. Siger du ja til udkastet, betaler du halvdelen ved start og resten, når du har godkendt din færdige side.",
   },
   {
     q: "Kan mine kunder selv booke tid?",
@@ -137,495 +109,318 @@ const faq = [
     q: "Hvad med GDPR og cookies?",
     a: "Det er sat rigtigt op fra dag ét: samtykke, privatlivspolitik og datasikkerhed. Du skal ikke selv holde styr på reglerne.",
   },
-  {
-    q: "Hvad hvis jeg ikke kan lide den?",
-    a: "Så betaler du ikke. Demoen er gratis, og vi retter til, indtil den føles rigtig. Ellers slutter det dér, helt uden regning.",
-  },
 ];
+
+function Cta({
+  children,
+  className = "btn btn--navy",
+  href = BOOKING_URL,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  href?: string;
+}) {
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      className={className}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener" : undefined}
+    >
+      {children}
+      {external && (
+        <span className="arrow" aria-hidden="true">
+          ↗
+        </span>
+      )}
+    </a>
+  );
+}
+
+const delay = (ms: number) => ({ "--rd": `${ms}ms` }) as React.CSSProperties;
 
 export default function Home() {
   return (
-    <main id="top" className="flex-1">
-      {/* ============ 1 · Hero ============ */}
-      <section className="texture">
-        <div className="mx-auto max-w-[1100px] px-6 pb-16 pt-20 text-center sm:pt-24">
-          <div className="hero-in">
-            <Pill>Hjemmesider til lokale forretninger</Pill>
-          </div>
-          <h1 className="display hero-title mx-auto mt-7 max-w-[11em] text-[clamp(44px,8vw,76px)] leading-[1.04]">
-            <span
-              className="hero-in inline-block"
-              style={{ "--d": "100ms" } as React.CSSProperties}
-            >
-              Bliv
-            </span>{" "}
-            <span
-              className="hero-in inline-block"
-              style={{ "--d": "190ms" } as React.CSSProperties}
-            >
-              fundet.
-            </span>
-            <br />
-            <span
-              className="hero-in inline-block"
-              style={{ "--d": "280ms" } as React.CSSProperties}
-            >
-              Bliv
-            </span>{" "}
-            <span
-              className="hero-in inline-block"
-              style={{ "--d": "370ms" } as React.CSSProperties}
-            >
-              <em>booket</em>.
-            </span>
-          </h1>
-          <p
-            className="hero-in mx-auto mt-6 max-w-[560px] text-[15.5px] leading-[1.62] text-muted sm:text-[17px]"
-            style={{ "--d": "480ms" } as React.CSSProperties}
-          >
-            Vi bygger professionelle hjemmesider til lokale danske forretninger
-            på få dage. Sider, hvis eneste job er at gøre folk, der finder dig
-            på Google, til bookede tider. Til en pris, en lokal forretning kan
-            betale.
-          </p>
-          <div
-            className="hero-in mt-9"
-            style={{ "--d": "580ms" } as React.CSSProperties}
-          >
-            <CtaButton>Book et opkald</CtaButton>
-          </div>
-          <p
-            className="hero-in mt-7 text-[13px] font-medium tracking-wide text-muted"
-            style={{ "--d": "680ms" } as React.CSSProperties}
-          >
-            Gratis demo, før du betaler
-            <span className="mx-2.5 text-blue" aria-hidden="true">
-              •
-            </span>
-            Klar på få dage
-            <span className="mx-2.5 text-blue" aria-hidden="true">
-              •
-            </span>
-            Ingen binding
-          </p>
-          <div
-            className="hero-in relative mt-14 aspect-[16/10] overflow-hidden rounded-2xl border border-line sm:aspect-[21/9]"
-            style={{ "--d": "780ms" } as React.CSSProperties}
-          >
-            <Image
-              src="/images/aarhus.jpg"
-              alt="Aarhus set fra oven. Her bygger vi."
-              fill
-              priority
-              sizes="(max-width: 1100px) 100vw, 1052px"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </section>
+    <main className="flex-1">
+      <Cover />
 
-      {/* ============ 2 · Pain card ============ */}
-      <section className="relative overflow-hidden py-24">
-        <div
-          className="wedge-left absolute bottom-0 left-0 h-64 w-[46%] bg-navy"
-          aria-hidden="true"
-        />
-        <div
-          className="wedge-right absolute right-0 top-10 h-40 w-[22%] bg-mist"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-[1100px] px-6">
-          <div
-            data-reveal
-            className="mx-auto max-w-[620px] rounded-2xl border border-line bg-white p-9 shadow-[0_24px_60px_-30px_rgba(8,27,51,0.35)] sm:p-12"
-          >
-            <h2 className="display text-center text-[clamp(28px,4.4vw,40px)] leading-[1.08]">
-              Fire ejere. Ét <em>problem</em>.
-            </h2>
-            <ul className="mt-8 space-y-4">
-              {pains.map((p, i) => (
-                <li
-                  key={p}
-                  data-reveal
-                  style={{ "--rd": `${150 + i * 90}ms` } as React.CSSProperties}
-                  className="flex gap-3 text-[15px] leading-[1.6]"
-                >
-                  <span
-                    className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-navy"
-                    aria-hidden="true"
-                  />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <p
-              data-reveal
-              style={{ "--rd": "560ms" } as React.CSSProperties}
-              className="mt-9 text-center text-[15px] leading-[1.6] text-muted"
-            >
-              Imens leder nye kunder på Google.
-              <br />
-              Og finder en anden.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 3 · Results strip ============ */}
-      <section className="border-y border-line bg-mist py-24">
-        <div className="mx-auto max-w-[1100px] px-6">
-          <div data-reveal className="text-center">
-            <Pill>Bag scenen</Pill>
-            <h2 className="display mx-auto mt-6 max-w-[16em] text-[clamp(30px,4.6vw,44px)] leading-[1.08]">
-              Resultater siger mere end <em>løfter</em>
-            </h2>
-            <p className="mx-auto mt-5 max-w-[520px] text-[15.5px] leading-[1.62] text-muted">
-              Rigtige forretninger, rigtige sider. Kig med i vinduet herunder,
-              mens vi bygger.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-5">
-            <figure
-              data-reveal
-              className="overflow-hidden rounded-2xl border border-line bg-white md:col-span-3"
-            >
-              <PbWindow />
-              <figcaption className="border-t border-line px-5 py-4 text-[13.5px] text-muted">
-                <span className="font-semibold text-navy">
-                  Bag scenen: Princess Beauty · Aarhus
-                </span>
-                . Webshop, kurser og booking på én side. Klik rundt mellem
-                siderne, som var du på besøg
-              </figcaption>
-            </figure>
-            <div className="flex flex-col gap-6 md:col-span-2">
-              <div
-                data-reveal
-                style={{ "--rd": "140ms" } as React.CSSProperties}
-                className="flex flex-1 flex-col justify-between rounded-2xl bg-navy p-8 text-white"
-              >
-                <p className="display-quote text-[clamp(22px,2.6vw,27px)] leading-[1.25]">
-                  »Én side, der samler det hele. Ikke fire systemer, der
-                  driller.«
-                </p>
-                <p className="eyebrow mt-8 text-[10px] text-[#a9bedd]">
-                  Fra arbejdet med Princess Beauty
-                </p>
-              </div>
-              <div
-                data-reveal
-                style={{ "--rd": "280ms" } as React.CSSProperties}
-                className="rounded-2xl border border-line bg-white p-6"
-              >
-                <p className="text-[14px] leading-[1.6] text-muted">
-                  <span className="font-semibold text-navy">
-                    Næste i rækken:
-                  </span>{" "}
-                  Klinik BeautyLab. Og måske din forretning.
-                </p>
-              </div>
+      <div className="sheet">
+        {/* ============ Din side. Dit navn. Din tid. ============ */}
+        <section className="section">
+          <div className="intro-panel">
+            <div data-reveal>
+              <h2 className="intro-panel__title">
+                Din side.
+                <br />
+                Dit navn.
+                <br />
+                <em>Din tid.</em>
+              </h2>
+              <p className="intro-panel__body">
+                Vi bygger professionelle hjemmesider til lokale forretninger på højst 10 dage. Siden har ét job: at
+                tage imod for dig. Den viser priser, svarer på spørgsmål og tager bookinger, mens du har hænderne
+                fulde. Den passer sig selv.
+              </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 4 · Bento ============ */}
-      <section className="relative overflow-hidden py-24">
-        <div
-          className="wedge-right absolute left-0 top-0 h-48 w-[18%] -scale-x-100 bg-mist"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto max-w-[1100px] px-6">
-          <div data-reveal className="text-center">
-            <Pill>Det får du</Pill>
-            <h2 className="display mx-auto mt-6 max-w-[15em] text-[clamp(30px,4.6vw,44px)] leading-[1.08]">
-              Sådan føles det, når det <em>virker</em>
-            </h2>
-            <p className="mx-auto mt-5 max-w-[520px] text-[15.5px] leading-[1.62] text-muted">
-              En pæn side er ikke målet. En side, der fylder kalenderen, er.
-              Alt det her er med fra start.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
-            {bento.map((b, i) => (
-              <div
-                key={b.title}
-                data-reveal
-                style={{ "--rd": `${i * 70}ms` } as React.CSSProperties}
-                className={`bento-card rounded-2xl border border-line p-7 ${
-                  b.wide ? "bg-mist md:col-span-2" : "bg-white"
-                }`}
-              >
-                <div
-                  className={`bento-icon ${b.anim} h-7 w-7 text-navy [&_svg]:h-7 [&_svg]:w-7 [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.5] [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round]`}
-                >
-                  {b.icon}
-                </div>
-                <h3 className="mt-5 text-[16px] font-semibold text-navy">
-                  {b.title}
-                </h3>
-                <p className="mt-2 text-[14px] leading-[1.58] text-muted">
-                  {b.body}
-                </p>
+            <div data-reveal style={delay(120)}>
+              <div className="intro-panel__photo">
+                <Image
+                  src="/images/aarhus-domkirke-iris.jpg"
+                  alt="Aarhus set fra oven, domkirken og havnen. Her bygger vi."
+                  fill
+                  sizes="(max-width: 960px) 100vw, 560px"
+                  quality={72}
+                />
               </div>
-            ))}
-            <div
-              data-reveal
-              style={{ "--rd": "140ms" } as React.CSSProperties}
-              className="rounded-2xl bg-navy p-7 text-white md:col-span-3"
-            >
-              <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-                <div className="max-w-[380px]">
-                  <h3 className="text-[16px] font-semibold">
-                    Findes på Google
-                  </h3>
-                  <p className="mt-2 text-[14px] leading-[1.58] text-[#c9d6ec]">
-                    Sat op, så din side og din Google-profil arbejder sammen
-                    dér, hvor kunderne leder først.
+              <div className="stat-card" style={{ marginTop: 24 }}>
+                <div>
+                  <CountUp className="stat-card__num" to={1} prefix="+" />
+                  <span className="stat-card__unit">Måned</span>
+                </div>
+                <div>
+                  <p className="stat-card__title">Et godt ord betaler tilbage</p>
+                  <p className="stat-card__body">
+                    Kender du en, der også mangler en rigtig side? Anbefal os. Siger de ja, får du en måneds gratis
+                    service oveni.
                   </p>
                 </div>
-                <GoogleDemo />
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ============ 5 · Founders ============ */}
-      <section className="border-y border-line bg-mist py-24">
-        <div className="mx-auto max-w-[1100px] px-6">
-          <div className="grid items-start gap-12 md:grid-cols-2">
+        {/* ============ Sådan foregår det ============ */}
+        <section className="section section--mist">
+          <div className="section__inner">
+            <div className="section__head" data-reveal>
+              <span className="pill">Sådan foregår det</span>
+              <h2 className="section__title">
+                Fra første besøg til <em>live</em> på højst 10 dage
+              </h2>
+              <p className="section__lede">Fem stop. Du behøver kun være med på det første.</p>
+            </div>
+            <div style={{ marginTop: 48, maxWidth: 640, marginInline: "auto" }}>
+              <Route />
+            </div>
+          </div>
+        </section>
+
+        {/* ============ Bag scenen ============ */}
+        <section className="section">
+          <div className="section__inner">
+            <div className="section__head" data-reveal>
+              <span className="pill">Bag scenen</span>
+              <h2 className="section__title">
+                Resultater siger mere end <em>løfter</em>
+              </h2>
+              <p className="section__lede">Rigtige forretninger, rigtige sider. Kig med i vinduet herunder.</p>
+            </div>
+            <div className="scene">
+              <figure className="scene__window" data-reveal>
+                <PbWindow />
+                <figcaption className="scene__caption">
+                  <strong>Bag scenen: Princess Beauty · Aarhus</strong>. Webshop, kurser og booking på én side. Klik
+                  rundt mellem siderne, som var du på besøg.
+                </figcaption>
+              </figure>
+              <div className="scene__aside">
+                <div className="scene__quote" data-reveal style={delay(140)}>
+                  <p>»Én side, der samler det hele. Ikke fire systemer, der driller.«</p>
+                  <p>Fra arbejdet med Princess Beauty</p>
+                </div>
+                <div className="scene__next" data-reveal style={delay(280)}>
+                  <strong>Næste i rækken:</strong> Klinik BeautyLab. Og måske din forretning.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ Fem løfter ============ */}
+        <section className="section section--mist">
+          <div className="section__inner promises">
+            <div>
+              <div data-reveal>
+                <span className="pill pill--navy">Vores garantier</span>
+                <h2 className="section__title" style={{ maxWidth: "10em" }}>
+                  Fem løfter, <em>sort på hvidt</em>.
+                </h2>
+              </div>
+              <ol className="promises__list" style={{ marginTop: 40 }}>
+                {promises.map((p, i) => (
+                  <li key={p.title} className="promise" data-reveal style={delay(i * 110)}>
+                    <span className="promise__icon">{p.icon}</span>
+                    <div>
+                      <p className="promise__title">{p.title}</p>
+                      <p className="promise__body">{p.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div data-reveal style={delay(300)}>
+              <div className="stat-card">
+                <div>
+                  <CountUp className="stat-card__num" to={10} />
+                  <span className="stat-card__unit">Dage</span>
+                </div>
+                <div>
+                  <p className="stat-card__title">Live på højst 10 dage</p>
+                  <p className="stat-card__body">
+                    Fra fem små ting til en færdig side. Rammer vi ikke datoen, får du en ekstra måneds gratis service
+                    oveni.
+                  </p>
+                </div>
+              </div>
+              <div style={{ marginTop: 28 }}>
+                <Cta>Book et opkald</Cta>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ Uden at koste ekstra ============ */}
+        <section className="section">
+          <div className="section__inner bonuses">
+            <div>
+              <div data-reveal>
+                <h2 className="section__title" style={{ marginTop: 0 }}>
+                  Uden at koste <em>ekstra</em>.
+                </h2>
+              </div>
+              <ol className="bonuses__list" style={{ marginTop: 36 }}>
+                {bonuses.map((b, i) => (
+                  <li key={b.title} className="bonus" data-reveal style={delay(i * 90)}>
+                    <span className="bonus__num">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <p className="bonus__title">{b.title}</p>
+                      <p className="bonus__body">{b.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="campaign" data-reveal style={delay(260)}>
+              <span className="pill pill--blue">Kampagne</span>
+              <p className="campaign__title">
+                De fem bonusser følger med, <em>men kun i en begrænset periode.</em>
+              </p>
+              <p className="campaign__body">
+                Billederne, teksterne og hele starten er med i kampagnen. Få dit gratis udkast, mens den kører.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ Hele pakken ============ */}
+        <section className="section section--mist">
+          <div className="section__inner">
+            <div className="section__head" data-reveal>
+              <h2 className="section__title" style={{ marginTop: 0 }}>
+                Én fast pris. <em>Ingen binding</em>.
+              </h2>
+              <p className="section__lede">Alt det her er med, hver gang. Ingen tillæg, ingen overraskelser.</p>
+            </div>
+            <div className="pack" data-reveal>
+              <span className="ribbon">Hele pakken</span>
+              <ul className="pack__list">
+                {pack.map((p) => (
+                  <li key={p.title} className="pack__item">
+                    <span className="promise__icon">{p.icon}</span>
+                    <div>
+                      <p className="promise__title">{p.title}</p>
+                      <p className="promise__body">{p.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ============ Jonas & Fran ============ */}
+        <section className="section">
+          <div className="section__inner people">
             <div data-reveal>
-              <Pill>Menneskene bag</Pill>
-              <h2 className="display mt-6 max-w-[11em] text-[clamp(30px,4.6vw,44px)] leading-[1.08]">
+              <span className="pill">Menneskene bag</span>
+              <h2 className="people__title">
                 Mød dem, der bygger <em>din</em> side
               </h2>
-              <p className="mt-6 text-[15.5px] leading-[1.68] text-muted">
-                Atlas Iris er{" "}
-                <span className="font-semibold text-ink">Jonas og Fran</span>,
-                to stiftere i Aarhus. Vi kunne se, at mange af byens bedste
-                saloner og små forretninger enten ingen hjemmeside havde, eller
-                havde én, der ikke gav bookinger.
+              <p className="people__body">
+                Atlas Iris er <strong>Jonas og Fran</strong>, to stiftere i Aarhus. Vi kunne se, at mange af byens
+                bedste små forretninger enten ingen hjemmeside havde, eller havde én, der ikke gav bookinger.
               </p>
-              <p className="mt-4 text-[15.5px] leading-[1.68] text-muted">
+              <p className="people__body">
                 Ikke fordi ejerne er ligeglade, men fordi det har været{" "}
-                <span className="font-semibold text-ink">
-                  for dyrt, for langsomt og for besværligt
-                </span>
-                . Det laver vi om på: vi bygger hurtigt, taler almindeligt
-                dansk og tager en pris, der passer til en lokal forretning,
-                ikke til en koncern.
+                <strong>for dyrt, for langsomt og for besværligt</strong>. Det laver vi om på: vi bygger hurtigt,
+                taler almindeligt dansk og tager en pris, der passer til en lokal forretning, ikke til en koncern.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {["Dage, ikke måneder", "Bygget i Aarhus", "Dansk først"].map(
-                  (chip) => (
-                    <span
-                      key={chip}
-                      className="rounded-full border border-line bg-white px-4 py-2 text-[13px] font-semibold text-navy"
-                    >
-                      {chip}
-                    </span>
-                  ),
-                )}
+              <div className="people__chips">
+                {["10 dage, ikke måneder", "Bygget i Aarhus", "Dansk først"].map((chip) => (
+                  <span key={chip} className="people__chip">
+                    {chip}
+                  </span>
+                ))}
               </div>
             </div>
-            <div
-              data-reveal
-              style={{ "--rd": "150ms" } as React.CSSProperties}
-              className="rounded-2xl bg-navy p-9 text-white sm:p-12"
-            >
-              <p className="eyebrow text-[10px] text-[#a9bedd]">
-                Hvorfor vi gør det
+            <div className="people__quote" data-reveal style={delay(150)}>
+              <p className="eyebrow">Hvorfor vi gør det</p>
+              <p>
+                Ingen god lokal forretning skal være <em>usynlig</em> på nettet.
               </p>
-              <p className="display-quote mt-6 text-[clamp(26px,3.4vw,34px)] leading-[1.2]">
-                Ingen god lokal forretning skal være{" "}
-                <em className="text-blue-soft">usynlig</em> på nettet.
-              </p>
-              <p className="mt-8 text-[14px] leading-[1.6] text-[#c9d6ec]">
-                Jonas &amp; Fran
-              </p>
+              <p>Jonas &amp; Fran</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ============ 6 · Process ============ */}
-      <section className="py-24">
-        <div className="mx-auto max-w-[1100px] px-6">
-          <div data-reveal className="text-center">
-            <Pill>Sådan foregår det</Pill>
-            <h2 className="display mx-auto mt-6 max-w-[14em] text-[clamp(30px,4.6vw,44px)] leading-[1.08]">
-              Så <em>let</em> er det at komme i gang
-            </h2>
-          </div>
-          <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-            {steps.map((s, i) => (
-              <div
-                key={s.title}
-                data-reveal
-                style={{ "--rd": `${i * 120}ms` } as React.CSSProperties}
-                className="border-t border-line pt-6"
-              >
-                <p
-                  className="display text-[36px] leading-none"
-                  aria-hidden="true"
-                >
-                  {i + 1}
-                </p>
-                <h3 className="mt-4 text-[16px] font-semibold text-navy">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-[14.5px] leading-[1.6] text-muted">
-                  {s.body}
-                </p>
+        {/* ============ FAQ ============ */}
+        <section className="section section--mist">
+          <div className="section__inner faq">
+            <div className="section__head" data-reveal>
+              <span className="pill">Inden du beslutter dig</span>
+              <h2 className="section__title">
+                Godt at vide, <em>før</em> du siger ja
+              </h2>
+              <p className="section__lede">Klare svar på det, de fleste ejere spørger os om, før de går i gang.</p>
+              <div style={{ marginTop: 28 }}>
+                <Cta className="btn btn--navy btn--small" href={PHONE_HREF}>
+                  Stadig i tvivl? Ring til os
+                </Cta>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 7 · Two paths ============ */}
-      <section className="border-y border-line bg-mist py-24">
-        <div className="mx-auto max-w-[1100px] px-6">
-          <div data-reveal className="text-center">
-            <h2 className="display mx-auto text-[clamp(30px,4.6vw,44px)] leading-[1.08]">
-              To veje. Ét <em>valg</em>.
-            </h2>
-            <p className="mx-auto mt-5 max-w-[440px] text-[15.5px] leading-[1.62] text-muted">
-              Du kan blive ved med at gøre det på den hårde måde, eller lade
-              os gøre det let.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div
-              data-reveal
-              className="flex flex-col rounded-2xl border border-line bg-white p-8 sm:p-10"
-            >
-              <h3 className="text-[17px] font-semibold text-muted">
-                Gør det selv
-              </h3>
-              <ul className="mt-6 flex-1 space-y-3.5">
-                {[
-                  "Byggeprogrammer kræver, at du selv gør arbejdet",
-                  "Aftener og weekender med teknik, der driller",
-                  "Og siden skal stadig passes bagefter",
-                ].map((li) => (
-                  <li
-                    key={li}
-                    className="flex gap-3 text-[14.5px] leading-[1.55] text-muted"
-                  >
-                    <span
-                      className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-faint"
-                      aria-hidden="true"
-                    />
-                    {li}
-                  </li>
-                ))}
-              </ul>
-              <span className="mt-8 inline-block self-start rounded-full border border-line bg-white px-5 py-2.5 text-[13.5px] font-semibold text-faint">
-                Fortsæt på egen hånd ✕
-              </span>
             </div>
-            <div
-              data-reveal
-              style={{ "--rd": "150ms" } as React.CSSProperties}
-              className="flex flex-col rounded-2xl border border-blue-soft/50 bg-[#eaf1ff] p-8 sm:p-10"
-            >
-              <h3 className="text-[17px] font-semibold text-navy">
-                Lad Atlas Iris klare det
-              </h3>
-              <ul className="mt-6 flex-1 space-y-3.5">
-                {[
-                  "Gratis demo med dit navn, dine billeder og dine priser",
-                  "Live på få dage, på din egen .dk-adresse",
-                  "Vi holder den kørende: du skriver, vi ordner det",
-                ].map((li) => (
-                  <li
-                    key={li}
-                    className="flex gap-3 text-[14.5px] leading-[1.55] text-ink"
-                  >
-                    <span
-                      className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-navy"
-                      aria-hidden="true"
-                    />
-                    {li}
-                  </li>
-                ))}
-              </ul>
-              <CtaButton className="mt-8 self-start">Book et opkald</CtaButton>
+            <div className="faq__list">
+              {faq.map((f, i) => (
+                <details key={f.q} data-reveal style={delay(i * 60)}>
+                  <summary>
+                    {f.q}
+                    <ChevronIcon />
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      {/* ============ 8 · FAQ ============ */}
-      <section className="py-24">
-        <div className="mx-auto max-w-[760px] px-6">
-          <div data-reveal className="text-center">
-            <Pill>Inden du beslutter dig</Pill>
-            <h2 className="display mx-auto mt-6 text-[clamp(30px,4.6vw,44px)] leading-[1.08]">
-              Godt at vide, <em>før</em> du siger ja
-            </h2>
-            <p className="mx-auto mt-5 max-w-[460px] text-[15.5px] leading-[1.62] text-muted">
-              Klare svar på det, de fleste ejere spørger os om, før de går i
-              gang.
-            </p>
-            <div className="mt-8">
-              <CtaButton href={PHONE_HREF} className="px-6 py-3 text-[14px]">
-                Stadig i tvivl? Ring til os
-              </CtaButton>
-            </div>
+      {/* ============ Back cover ============ */}
+      <section className="back">
+        <div data-reveal>
+          <div className="back__mark">
+            <Monogram />
           </div>
-          <div className="mt-12 space-y-3.5">
-            {faq.map((f, i) => (
-              <details
-                key={f.q}
-                data-reveal
-                style={{ "--rd": `${i * 60}ms` } as React.CSSProperties}
-                className="faq rounded-xl border border-line bg-white px-6 py-1"
-              >
-                <summary className="flex items-center justify-between gap-4 py-4 text-[15px] font-semibold text-navy">
-                  {f.q}
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="chev h-4 w-4 shrink-0 fill-none stroke-navy stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-                    aria-hidden="true"
-                  >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </summary>
-                <p className="pb-5 pr-8 text-[14.5px] leading-[1.62] text-muted">
-                  {f.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 9 · Final CTA ============ */}
-      <section className="texture py-28">
-        <div data-reveal className="mx-auto max-w-[820px] px-6 text-center">
-          <h2 className="display text-[clamp(34px,5.6vw,56px)] leading-[1.06]">
-            Klar til at blive fundet<br />
-            og <em>booket</em>?
+          <h2 className="back__title">
+            Gratis demo, <em>før du betaler</em>.
           </h2>
-          <p className="mx-auto mt-6 max-w-[480px] text-[15.5px] leading-[1.62] text-muted">
-            Vi tager en kort snak om din forretning og bygger en gratis demo
-            til dig, så du ser resultatet, før du beslutter dig.
-          </p>
-          <div className="mt-9">
-            <CtaButton>Book et opkald</CtaButton>
+          <p className="back__trust">Ingen binding · Bygget i Aarhus</p>
+          <div className="back__cta">
+            <Cta className="btn btn--blue">Book et opkald</Cta>
           </div>
-          <p className="mt-6 text-[13.5px] text-muted">
-            Eller ring direkte:{" "}
-            <a
-              href={PHONE_HREF}
-              className="font-semibold text-blue underline decoration-blue-soft underline-offset-4 hover:decoration-blue"
-            >
-              {PHONE_DISPLAY}
-            </a>
+          <p className="back__phone">
+            Eller ring direkte: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
+          <p className="back__domain">atlasiris.dk</p>
         </div>
       </section>
     </main>

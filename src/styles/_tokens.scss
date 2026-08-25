@@ -1,0 +1,87 @@
+// Atlas Iris tokens, Brand Book v2 slide 05 ("Navy leads. Blue points.").
+// Same values as the custom properties in app/globals.css; these are the
+// SCSS side so partials can use maths, mixins and nesting.
+$navy: #0e2a4e;
+$navy-2: #13355f;
+$navy-deep: #081b33;
+$blue: #1f5fd8;
+$blue-soft: #4f8dff;
+$ink: #1a2433;
+$muted: #5e6e84;
+$faint: #8595ab;
+$line: #e7edf6;
+$mist: #f4f7fc;
+$white: #fff;
+$on-navy-body: #c9d6ec;
+$on-navy-faint: #a9bedd;
+
+$font-display: var(--font-fraunces), Georgia, serif;
+$font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+$container: 1100px;
+$bp-md: 760px;
+$bp-lg: 960px;
+$ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+$ease-lift: cubic-bezier(0.22, 0.8, 0.2, 1);
+
+@mixin container($max: $container) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+// Fraunces 400, never bold. One italic blue word per headline.
+@mixin display($size) {
+  font-family: $font-display;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: $size;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  color: $navy;
+
+  em {
+    font-style: italic;
+    font-weight: 340;
+    color: $blue;
+  }
+}
+
+@mixin eyebrow {
+  font-family: $font-body;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@mixin body($size: 15.5px) {
+  font-size: $size;
+  line-height: 1.62;
+  color: $muted;
+}
+
+@mixin navy-card {
+  background: linear-gradient(135deg, $navy-deep 0%, $navy 55%, $navy-2 100%);
+  color: $white;
+  border-radius: 18px;
+}
+
+@mixin md {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}
+
+@mixin reduced {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
