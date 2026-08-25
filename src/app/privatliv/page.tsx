@@ -57,7 +57,7 @@ export default function PrivatlivPage() {
               vi tæller, hvor mange der besøger siden, og hvilke sider de
               kigger på. Det sker med Vercel Web Analytics, som hverken sætter
               cookies, gemmer din IP-adresse eller følger dig videre til andre
-              hjemmesider. Vi kan se, at der har været et besøg — ikke hvem du
+              hjemmesider. Vi kan se, at der har været et besøg, ikke hvem du
               er. Vercel behandler oplysningerne på vores vegne. Vi bruger
               ingen annoncering og ingen sporing på tværs af nettet.
             </li>

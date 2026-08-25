@@ -8,7 +8,7 @@ export type PbPage = { id: string; label: string; path: string; src: string; wid
 export const PB_PAGES: PbPage[] = [
   {
     id: "forside", label: "Hjem", path: "princessbeauty.dk",
-    src: "/images/pb-live/forside.jpg", width: 1272, height: 6329,
+    src: "/images/pb-live/forside.webp", width: 1272, height: 6329,
     hotspots: [
       { x: 29.009, y: 0.948, w: 2.594, h: 0.316, target: "shop", label: "Shop" },
       { x: 33.648, y: 0.948, w: 3.145, h: 0.316, target: "kurser", label: "Kurser" },
@@ -22,7 +22,7 @@ export const PB_PAGES: PbPage[] = [
   },
   {
     id: "shop", label: "Shop", path: "princessbeauty.dk/pages/shop",
-    src: "/images/pb-live/shop.jpg", width: 1272, height: 3347,
+    src: "/images/pb-live/shop.webp", width: 1272, height: 3347,
     hotspots: [
       { x: 3.616, y: 1.613, w: 18.475, h: 0.956, target: "forside", label: "Princess Beauty" },
       { x: 24.057, y: 1.793, w: 2.673, h: 0.598, target: "forside", label: "Hjem" },
@@ -32,7 +32,7 @@ export const PB_PAGES: PbPage[] = [
   },
   {
     id: "kurser", label: "Kurser", path: "princessbeauty.dk/pages/kurser",
-    src: "/images/pb-live/kurser.jpg", width: 1272, height: 1461,
+    src: "/images/pb-live/kurser.webp", width: 1272, height: 1461,
     hotspots: [
       { x: 3.616, y: 3.696, w: 18.475, h: 2.19, target: "forside", label: "Princess Beauty" },
       { x: 24.057, y: 4.107, w: 2.673, h: 1.369, target: "forside", label: "Hjem" },
@@ -42,7 +42,7 @@ export const PB_PAGES: PbPage[] = [
   },
   {
     id: "om", label: "Om", path: "princessbeauty.dk/pages/om",
-    src: "/images/pb-live/om.jpg", width: 1272, height: 2993,
+    src: "/images/pb-live/om.webp", width: 1272, height: 2993,
     hotspots: [
       { x: 3.616, y: 1.804, w: 18.475, h: 1.069, target: "forside", label: "Princess Beauty" },
       { x: 24.057, y: 2.005, w: 2.673, h: 0.668, target: "forside", label: "Hjem" },

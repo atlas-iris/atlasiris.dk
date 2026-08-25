@@ -67,10 +67,12 @@ export function PbWindow() {
             height={page.height}
             sizes="(max-width: 768px) 100vw, 620px"
             className="h-auto w-full"
-            priority={page.id === "forside"}
-            /* These are pre-sized full-page captures; skip Next/Vercel image
-               optimization (it was blanking some tabs on the deployed preview
-               and adds nothing for already-right-sized JPEGs). */
+            /* The window sits in section 3, well below the fold: never preload
+               it (the old priority made the 670 KiB forside capture the LCP).
+               Pre-sized WebP captures; skip Next/Vercel image optimization
+               (it was blanking some tabs on the deployed preview and adds
+               nothing for already-right-sized files). */
+            loading="lazy"
             unoptimized
           />
           {/* Usynlige klikfelter oven på sidens egne links; keyboard-brugere

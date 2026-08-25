@@ -293,8 +293,8 @@ export default function Home() {
               <figcaption className="border-t border-line px-5 py-4 text-[13.5px] text-muted">
                 <span className="font-semibold text-navy">
                   Bag scenen: Princess Beauty · Aarhus
-                </span>{" "}
-                — webshop, kurser og booking på én side. Klik rundt mellem
+                </span>
+                . Webshop, kurser og booking på én side. Klik rundt mellem
                 siderne, som var du på besøg
               </figcaption>
             </figure>
