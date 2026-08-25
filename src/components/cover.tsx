@@ -78,7 +78,6 @@ export function Cover() {
           fetchPriority="high"
           decoding="sync"
           sizes="100vw"
-          quality={70}
         />
       </div>
     </section>

@@ -106,16 +106,16 @@
 
     &__guide {
       fill: none;
-      stroke: rgba($blue-soft, 0.45);
-      stroke-width: 2.5;
-      stroke-dasharray: 8 11;
+      stroke: rgba($blue-soft, 0.5);
+      stroke-width: 2;
+      stroke-dasharray: 0.1 9;
       stroke-linecap: round;
     }
 
     &__pen {
       fill: none;
       stroke: $blue-soft;
-      stroke-width: 3;
+      stroke-width: 2.5;
       stroke-linecap: round;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
@@ -185,9 +185,12 @@
       }
     }
 
+    // A white backing so the line passes under the words, never through them.
     &__label {
-      padding-top: 0;
-      max-width: 240px;
+      padding: 6px 10px;
+      max-width: 250px;
+      background: rgba($white, 0.94);
+      border-radius: 10px;
     }
 
     &__flag {

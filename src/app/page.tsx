@@ -170,7 +170,6 @@ export default function Home() {
                   alt="Aarhus set fra oven, domkirken og havnen. Her bygger vi."
                   fill
                   sizes="(max-width: 960px) 100vw, 560px"
-                  quality={72}
                 />
               </div>
               <div className="stat-card" style={{ marginTop: 24 }}>

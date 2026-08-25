@@ -15,7 +15,7 @@ $white: #fff;
 $on-navy-body: #c9d6ec;
 $on-navy-faint: #a9bedd;
 
-$font-display: var(--font-fraunces), Georgia, serif;
+$font-display: var(--font-display), Georgia, serif;
 $font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
 $container: 1100px;
@@ -31,7 +31,7 @@ $ease-lift: cubic-bezier(0.22, 0.8, 0.2, 1);
   padding-inline: 24px;
 }
 
-// Fraunces 400, never bold. One italic blue word per headline.
+// Lora 400, never bold. One italic blue word per headline.
 @mixin display($size) {
   font-family: $font-display;
   font-optical-sizing: auto;
@@ -43,7 +43,7 @@ $ease-lift: cubic-bezier(0.22, 0.8, 0.2, 1);
 
   em {
     font-style: italic;
-    font-weight: 340;
+    font-weight: 400;
     color: $blue;
   }
 }

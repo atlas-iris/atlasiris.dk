@@ -11,7 +11,9 @@ const STOPS = [
   { x: "12%", y: "90%", flip: false, text: "Lynkursus, nøglerne i din hånd og 30 dages gratis service." },
 ];
 
-const PATH = "M62 56 C 210 56, 310 168, 458 168 S 210 280, 62 280 S 310 392, 458 392 S 210 504, 62 504";
+// A clean wave: every segment leaves and arrives horizontally (so the line
+// never overshoots a stop) with the bend in the middle of the run.
+const PATH = "M62 56 C 347 56, 173 168, 458 168 C 173 168, 347 280, 62 280 C 347 280, 173 392, 458 392 C 173 392, 347 504, 62 504";
 
 export function Route() {
   return (

@@ -18,16 +18,15 @@ import {
 import "./globals.css";
 import "../styles/brochure.scss";
 
-const fraunces = localFont({
+/* Display face: Lora (OFL, variable 400-700, latin subset). It replaced
+   Fraunces on 2026-08-26: Fraunces's italic f and k and its roman j carry
+   calligraphic hooks that the owner does not want in Danish copy. */
+const lora = localFont({
   src: [
-    { path: "../fonts/Fraunces-VF.woff2", weight: "300 600", style: "normal" },
-    {
-      path: "../fonts/Fraunces-Italic-VF.woff2",
-      weight: "300 600",
-      style: "italic",
-    },
+    { path: "../fonts/Lora-VF.woff2", weight: "400 700", style: "normal" },
+    { path: "../fonts/Lora-Italic-VF.woff2", weight: "400 700", style: "italic" },
   ],
-  variable: "--font-fraunces",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -102,7 +101,7 @@ export default function RootLayout({
   return (
     <html
       lang="da"
-      className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
+      className={`${lora.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
