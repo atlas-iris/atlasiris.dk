@@ -76,12 +76,14 @@
   }
 
   // The finish flag is planted on the last stop: pole base on the dot's rim.
+  // Grey until its stop lights, then blue with it.
   &__flag {
     position: absolute;
     left: 50%;
     bottom: calc(100% - 4px);
     width: 20px;
-    color: $blue;
+    color: $faint;
+    transition: color 0.35s ease;
 
     svg {
       display: block;
@@ -94,6 +96,10 @@
   // order; the scroll-driven version below overrides where supported).
   .revealed &__stop {
     background: $blue-soft;
+  }
+
+  .revealed &__flag {
+    color: $blue;
   }
 }
 
@@ -164,6 +170,7 @@
 
       .needle {
         transform-origin: 50% 50%;
+        transition: transform 0.12s linear;
       }
 
       span {
@@ -219,8 +226,10 @@
       animation-delay: calc(0.2s + var(--i) * 0.5s);
     }
 
-    &.revealed .needle {
-      animation: route-needle 1.7s $ease-out 0.1s forwards;
+    &.revealed &__flag {
+      color: $faint;
+      animation: route-flag 0.3s ease forwards;
+      animation-delay: calc(0.2s + var(--i) * 0.5s);
     }
 
     // Scroll-driven: the pen and the stops follow the reader's scroll.
@@ -238,6 +247,14 @@
       &__stop,
       &.revealed &__stop {
         animation: route-stop linear both;
+        animation-timeline: --route;
+        animation-range: cover calc(13% + var(--i) * 15%) cover calc(16% + var(--i) * 15%);
+      }
+
+      // The flag lights with stop 5 (it inherits the stop's --i).
+      &__flag,
+      &.revealed &__flag {
+        animation: route-flag linear both;
         animation-timeline: --route;
         animation-range: cover calc(13% + var(--i) * 15%) cover calc(16% + var(--i) * 15%);
       }
@@ -263,15 +280,12 @@
   }
 }
 
-@keyframes route-needle {
-  0% {
-    transform: rotate(-540deg);
+@keyframes route-flag {
+  from {
+    color: $faint;
   }
-  70% {
-    transform: rotate(22deg);
-  }
-  100% {
-    transform: rotate(0deg);
+  to {
+    color: $blue;
   }
 }
 
@@ -288,7 +302,13 @@
     background: $blue-soft;
   }
 
-  .route.revealed .needle {
+  .route__flag,
+  .route.revealed .route__flag {
     animation: none;
+    color: $blue;
+  }
+
+  .needle {
+    transition: none;
   }
 }

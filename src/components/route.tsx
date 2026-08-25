@@ -1,3 +1,4 @@
+import { Compass } from "./compass";
 import { FlagIcon } from "./icons";
 
 // "Sådan foregår det": the brochure's winding route. Copy verbatim from the
@@ -32,17 +33,7 @@ export function Route() {
           Start her
         </span>
 
-        <div className="route__compass" aria-hidden="true">
-          <span>N</span>
-          <svg viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="20" fill="none" stroke="#4f8dff" strokeWidth="1.5" />
-            <circle cx="24" cy="24" r="2" fill="#4f8dff" />
-            <g className="needle">
-              <path d="M24 6 L29 24 L24 22 L19 24 Z" fill="#4f8dff" />
-              <path d="M24 42 L29 24 L24 26 L19 24 Z" fill="#c9d6ec" />
-            </g>
-          </svg>
-        </div>
+        <Compass />
 
         <ol className="route__items">
           {STOPS.map((s, i) => (

@@ -28,6 +28,7 @@ export function Header() {
           href={BOOKING_URL}
           target="_blank"
           rel="noopener"
+          data-compass-target
           className="rounded-full bg-navy px-5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-navy-2"
         >
           Book et opkald
