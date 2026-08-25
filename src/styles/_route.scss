@@ -51,6 +51,7 @@
   }
 
   &__stop {
+    position: relative;
     flex: 0 0 auto;
     display: grid;
     place-items: center;
@@ -74,8 +75,19 @@
     max-width: 30ch;
   }
 
+  // The finish flag is planted on the last stop: pole base on the dot's rim.
   &__flag {
-    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 4px);
+    width: 20px;
+    color: $blue;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
   }
 
   // Lit stops (fallback path: the whole route reveals and stops light up in
@@ -90,9 +102,13 @@
     padding: 30px;
 
     &__map {
-      aspect-ratio: 520 / 560;
-      max-width: 560px;
+      aspect-ratio: 760 / 560;
+      max-width: 760px;
       margin-inline: auto;
+      // One timeline for the whole map: pen and stops read the same progress
+      // (a bare view() would measure each stop from its own box, so lower
+      // stops would lag the pen).
+      view-timeline: --route block;
     }
 
     &__svg {
@@ -124,8 +140,8 @@
     &__start {
       display: block;
       position: absolute;
-      left: 21%;
-      top: 0.5%;
+      left: 30%;
+      top: 1%;
       font-family: $font-display;
       font-style: italic;
       font-size: 17px;
@@ -170,7 +186,7 @@
       left: var(--x);
       top: var(--y);
       width: max-content;
-      max-width: 300px;
+      max-width: 260px;
       align-items: center;
       transform: translateY(-50%);
 
@@ -185,21 +201,9 @@
       }
     }
 
-    // A white backing so the line passes under the words, never through them.
     &__label {
-      padding: 6px 10px;
-      max-width: 250px;
-      background: rgba($white, 0.94);
-      border-radius: 10px;
-    }
-
-    &__flag {
-      display: block;
-      position: absolute;
-      left: 3%;
-      top: 83%;
-      width: 20px;
-      color: $blue;
+      padding-top: 0;
+      max-width: 200px;
     }
 
     // Fallback (no scroll-driven animations): the pen walks the route when
@@ -210,8 +214,9 @@
 
     &.revealed &__stop {
       background: $line;
-      animation: route-stop 0.35s ease forwards;
-      animation-delay: calc(0.35s + var(--i) * 0.36s);
+      animation: route-stop 0.3s ease forwards;
+      // the pen takes 2 s from 0.2 s; a stop sits every quarter of the path
+      animation-delay: calc(0.2s + var(--i) * 0.5s);
     }
 
     &.revealed .needle {
@@ -220,19 +225,21 @@
 
     // Scroll-driven: the pen and the stops follow the reader's scroll.
     @supports (animation-timeline: view()) {
+      // Pen and stops share one range base (cover), so a stop lights exactly
+      // when the pen reaches it: the stops sit at 0, 1/4, 2/4, 3/4 and 4/4 of
+      // the path, the pen runs cover 14% to 74% (60% span, 15% per quarter).
       &__pen,
       &.revealed &__pen {
         animation: route-draw linear both;
-        animation-timeline: view();
-        animation-range: entry 35% cover 73%;
+        animation-timeline: --route;
+        animation-range: cover 14% cover 74%;
       }
 
       &__stop,
       &.revealed &__stop {
         animation: route-stop linear both;
-        animation-timeline: view();
-        // Each stop lights as the pen reaches it (pen runs entry 35% to cover 73%).
-        animation-range: cover calc(22% + var(--i) * 11.5%) cover calc(27% + var(--i) * 11.5%);
+        animation-timeline: --route;
+        animation-range: cover calc(13% + var(--i) * 15%) cover calc(16% + var(--i) * 15%);
       }
     }
   }

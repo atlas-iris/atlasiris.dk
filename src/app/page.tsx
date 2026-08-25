@@ -199,7 +199,7 @@ export default function Home() {
               </h2>
               <p className="section__lede">Fem stop. Du behøver kun være med på det første.</p>
             </div>
-            <div style={{ marginTop: 48, maxWidth: 640, marginInline: "auto" }}>
+            <div style={{ marginTop: 48, maxWidth: 840, marginInline: "auto" }}>
               <Route />
             </div>
           </div>
